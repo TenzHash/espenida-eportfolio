@@ -356,6 +356,85 @@
             margin: 1.2rem 0 1.4rem
         }
 
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+            gap: 1.4rem
+        }
+
+        .gallery figure {
+            margin: 0;
+            background: var(--card);
+            border: 3px solid var(--line);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px var(--shadow)
+        }
+
+        .gallery button {
+            display: block;
+            width: 100%;
+            padding: 0;
+            border: 0;
+            background: #fff;
+            cursor: zoom-in
+        }
+
+        .gallery img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover
+        }
+
+        .gallery figcaption {
+            padding: .8rem 1rem;
+            color: var(--ink);
+            font-size: .95rem
+        }
+
+        .gallery .empty {
+            grid-column: 1/-1
+        }
+
+        .lightbox {
+            max-width: min(92vw, 1000px);
+            max-height: 92vh;
+            padding: 1rem;
+            border: 3px solid var(--line);
+            border-radius: 18px;
+            background: var(--card);
+            color: var(--ink);
+            text-align: center;
+            overflow: auto
+        }
+
+        .lightbox::backdrop {
+            background: rgba(20, 10, 35, .75)
+        }
+
+        .lightbox img {
+            max-width: 100%;
+            max-height: 74vh;
+            border-radius: 10px
+        }
+
+        .lightbox p {
+            margin: .7rem 0 0
+        }
+
+        .lbx {
+            position: absolute;
+            top: .4rem;
+            right: .6rem;
+            font-size: 1.8rem;
+            line-height: 1;
+            border: 0;
+            background: none;
+            color: var(--ink);
+            cursor: pointer
+        }
+
         .split {
             display: grid;
             grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -769,6 +848,7 @@
                     <a href="#narrative"><i data-sp="pencil" data-p="3"></i>Narrative</a>
                     <a href="#artifacts"><i data-sp="paper_i" data-p="3"></i>Artifacts</a>
                     <a href="#reflections"><i data-sp="heart" data-p="3"></i>Reflections</a>
+                    <a href="#documentation"><i data-sp="paper_i" data-p="3"></i>Documentation</a>
                     <a href="#final"><i data-sp="cap" data-p="3"></i>Final thoughts</a>
                 </nav>
             </div>
@@ -802,7 +882,11 @@
                         <h3>Reflections</h3>
                         <p>What I realized from the first three artifacts.</p>
                     </a>
-                    <a class="card" href="#final"><span class="no">04</span>
+                    <a class="card" href="#documentation"><span class="no">04</span>
+                        <h3>Documentation</h3>
+                        <p>Photos from making these artifacts.</p>
+                    </a>
+                    <a class="card" href="#final"><span class="no">05</span>
                         <h3>Final thoughts</h3>
                         <p>How the course helped me.</p>
                     </a>
@@ -844,9 +928,24 @@
                 <div class="grid" id="refgrid"></div>
             </section>
 
-            <section class="page" data-page="final" aria-label="Final thoughts">
+            <section class="page" data-page="documentation" aria-label="Documentation">
                 <div class="pagehead">
                     <p class="eyebrow">Section 04</p>
+                    <h2>Documentation</h2>
+                    <p class="intro">Photos from the pilot testing and the work behind my artifacts. Tap a photo to
+                        enlarge it.</p>
+                </div>
+                <div class="gallery" id="gallery"></div>
+                <dialog class="lightbox" id="lb" aria-label="Photo viewer">
+                    <button class="lbx" id="lbx" aria-label="Close photo">&times;</button>
+                    <img id="lbimg" alt="">
+                    <p id="lbcap"></p>
+                </dialog>
+            </section>
+
+            <section class="page" data-page="final" aria-label="Final thoughts">
+                <div class="pagehead">
+                    <p class="eyebrow">Section 05</p>
                     <h2>Final thoughts</h2>
                     <p class="intro">Looking back on the course and how it helped me.</p>
                 </div>
@@ -859,7 +958,8 @@
     </div>
     <footer>
         <nav class="flinks" aria-label="Footer"><a href="#home">Home</a><a href="#narrative">Narrative</a><a
-                href="#artifacts">Artifacts</a><a href="#reflections">Reflections</a><a href="#final">Final thoughts</a>
+                href="#artifacts">Artifacts</a><a href="#reflections">Reflections</a><a
+                href="#documentation">Documentation</a><a href="#final">Final thoughts</a>
         </nav>
         <p>Educ 07 e-Portfolio, Bicol University College of Education</p>
     </footer>
@@ -1006,6 +1106,54 @@
  <div class="nav-row">${n > 1 ? nb('#artifact-' + (n - 1), 'Previous') : ''}${n < ART.length ? nb('#artifact-' + (n + 1), 'Next') : nb('#final', 'Final thoughts')}</div></div>`
         }
 
+        // Documentation photos: put image files in the "documentation" folder, then add one line per photo: ["documentation/file-name.jpg", "Caption"]
+        const DOCS = [
+            ["documentation/1 (1).jpeg", "A class of students seated during the pilot testing activity"],
+            ["documentation/1 (2).jpeg", "Pilot testing team members posing together near the classroom windows"],
+            ["documentation/1 (3).jpeg", "Pilot testing team members gathered for a group photo"],
+            ["documentation/1 (4).jpeg", "Members of the research team posing with their teacher and classmates"],
+            ["documentation/1 (5).jpeg", "The team gathering for a group photo before the pilot testing session"],
+            ["documentation/1 (6).jpeg", "Students seated while a member of the pilot testing team provides instructions"],
+            ["documentation/1 (7).jpeg", "A pre-service teacher taking a selfie with fellow members of the pilot testing team"],
+            ["documentation/1 (8).jpeg", "A second selfie documenting the pilot testing team outside the classroom"],
+            ["documentation/1 (9).jpeg", "Students beginning the test as the pilot testing team supervises the classroom"],
+            ["documentation/1 (10).jpeg", "The pilot testing team checking the classroom setup before the test begins"],
+            ["documentation/1 (11).jpeg", "A researcher monitoring students as they answer the teacher-made test"],
+            ["documentation/1 (12).jpeg", "Students working on the pilot test while the team observes the session"],
+            ["documentation/1 (13).jpeg", "A researcher observing students during the pilot testing period"],
+            ["documentation/1 (14).jpeg", "A pilot testing team member checking the students’ progress"],
+            ["documentation/1 (15).jpeg", "Students answering the test at their desks during pilot testing"],
+            ["documentation/1 (16).jpeg", "A member of the team distributing or reviewing test materials"],
+            ["documentation/1 (17).jpeg", "Students completing the test while researchers supervise the classroom"],
+            ["documentation/1 (18).jpeg", "The pilot testing team assisting and observing students during the examination"],
+            ["documentation/1 (19).jpeg", "The research team posing with the students and their teacher"],
+            ["documentation/1 (20).jpeg", "A complete group photo with the pilot testing team, students, and teacher"],
+            ["documentation/1 (21).jpeg", "The team and participating students gathered beside the classroom windows"],
+            ["documentation/1 (22).jpeg", "A group portrait of the pilot testing team with students and their teacher"],
+            ["documentation/1 (23).jpeg", "A smiling group of pilot testing members and participating students"],
+            ["documentation/1 (24).jpeg", "The research team posing with students after completing pilot testing"],
+            ["documentation/1 (25).jpeg", "A researcher facilitating the test while students work in the classroom"],
+            ["documentation/1 (26).jpeg", "Printed test materials, answer sheets, and assessment documents prepared for the activity"],
+            ["documentation/1 (27).jpeg", "Students taking the teacher-made test during the pilot testing session"],
+            ["documentation/1 (28).jpeg", "A team member speaking to the class as the testing session continues"],
+            ["documentation/1 (29).jpeg", "The pilot testing team standing in front of the class during the activity"],
+            ["documentation/1 (30).jpeg", "Researchers and students posing together after the pilot testing session"],
+            ["documentation/1 (31).jpeg", "A researcher reviewing the classroom activity and the students’ test responses"],
+            ["documentation/1 (32).jpeg", "A member of the team observing students as they complete their tests"],
+            ["documentation/1 (33).jpeg", "Students answering test items while the research team conducts classroom supervision"],
+            ["documentation/1 (34).jpeg", "A quiet moment in the classroom while students work on the teacher-made test"],
+            ["documentation/1 (35).jpeg", "Researchers monitoring the class during the final part of pilot testing"]
+        ];
+        (function () {
+            const g = $('#gallery'), lb = $('#lb');
+            if (!DOCS.length) { g.innerHTML = '<div class="slot empty">Documentation photos will appear here.</div>'; }
+            else {
+                g.innerHTML = DOCS.map((d, i) => `<figure><button type="button" data-i="${i}" aria-label="Enlarge photo: ${d[1]}"><img src="${d[0]}" alt="${d[1]}" loading="lazy"></button><figcaption>${d[1]}</figcaption></figure>`).join('');
+                g.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b) return; const d = DOCS[b.dataset.i]; $('#lbimg').src = d[0]; $('#lbimg').alt = d[1]; $('#lbcap').textContent = d[1]; lb.showModal() });
+            }
+            $('#lbx').onclick = () => lb.close();
+            lb.addEventListener('click', e => { if (e.target === lb) lb.close() });
+        })();
         function route() {
             let h = location.hash.slice(1) || 'home', m = h.match(/^artifact-([1-9])$/), p = m && ART[m[1] - 1] ? 'artifact' : h;
             if (!document.querySelector(`[data-page="${p}"]`)) { p = 'home'; h = 'home' }
